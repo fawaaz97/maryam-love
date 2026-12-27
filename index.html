@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Maryam Muzna ❤️</title>
+<style>
+:root{--pink:#ff8fb3;--deep:#7d123d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(circle at 20% 15%,#ffb6c9 0,#d84b78 35%,#6b123c 100%);display:grid;place-items:center;padding:24px}
+.card{position:relative;z-index:2;width:min(100%,560px);padding:36px 25px;border:1px solid #ffffff70;border-radius:28px;background:#54132f88;box-shadow:0 20px 70px #3b001e66;text-align:center;backdrop-filter:blur(9px)}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#ffd9e5}
+h1{font-size:clamp(36px,9vw,58px);line-height:1.04;margin:18px 0;color:#fff0f5;text-shadow:0 3px 20px #ff9dbd88}
+p{font-size:19px;line-height:1.65;color:#ffe5ed}
+button{border:0;border-radius:999px;padding:15px 24px;margin:10px 5px;font-size:16px;font-weight:bold;cursor:pointer;color:#8b1747;background:#fff0f5;box-shadow:0 7px 20px #31001855}
+button.secondary{background:#f56b98;color:#fff}
+#letter{display:none;margin-top:22px;padding:20px;border-radius:18px;background:#ffffff16;border:1px solid #ffffff45}
+#letter p{font-size:18px}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:floatUp linear forwards;opacity:.75}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.footer{font:12px Arial,sans-serif;color:#ffd5e2;margin-top:25px}
+#status{font:12px Arial,sans-serif;color:#ffe0ea;min-height:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="kicker">A little surprise, made with love</div>
+  <div style="font-size:44px;margin-top:15px">💗 🌹 💗</div>
+  <h1>Maryam<br>Muzna</h1>
+  <p>Someone has a little something to tell you…</p>
+  <button id="open">Tap to open your surprise 💌</button>
+  <section id="letter">
+    <div style="font-size:38px">❤️</div>
+    <h2 style="font-size:30px;margin:8px 0;color:#ffe4ed">I Love You!</h2>
+    <p>Maryam Muzna, you make my world brighter just by being in it. You are my happiness, my favourite person, and the one I want beside me through every chapter of life.</p>
+    <p>Whatever life brings, I want us to keep choosing each other, supporting each other, and making beautiful memories together.</p>
+    <h2 style="color:#ffd4e2">I can't wait to spend forever with you. 💍</h2>
+    <p>Forever yours,<br><strong>Fawaaz ❤️</strong></p>
+  </section>
+  <div style="margin-top:18px">
+    <button class="secondary" id="music">♫ Play romantic music</button>
+  </div>
+  <div id="status">Music starts when you press play.</div>
+  <div class="footer">Made with all my love ❤️</div>
+</main>
+<script>
+const openBtn=document.getElementById('open'), letter=document.getElementById('letter');
+openBtn.addEventListener('click',()=>{letter.style.display='block';openBtn.textContent='Surprise opened ❤️';openBtn.disabled=true;});
+function heart(){const e=document.createElement('div');e.className='heart';e.textContent=['❤️','💗','💕','💖','♥'][Math.floor(Math.random()*5)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*25)+'px';e.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),12500)}
+setInterval(heart,650);
+let ctx=null, playing=false, timers=[];
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,329.63,293.66];
+function playTone(freq,start,duration,vol){
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(vol,start+.06);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+duration+.03);
+}
+function schedule(){
+ let t=ctx.currentTime+.08;
+ notes.forEach((n,i)=>{playTone(n,t+i*.48,1.0,.055);playTone(n/2,t+i*.48,1.15,.025)});
+}
+document.getElementById('music').addEventListener('click',async()=>{
+ const btn=document.getElementById('music'),status=document.getElementById('status');
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ if(!playing){await ctx.resume();schedule();timers.push(setInterval(schedule,notes.length*.48*1000));playing=true;btn.textContent='Ⅱ Pause music';status.textContent='A little original melody, just for you two. 🎶'}
+ else{timers.forEach(clearInterval);timers=[];await ctx.suspend();playing=false;btn.textContent='♫ Play romantic music';status.textContent='Music paused.'}
+});
+</script>
+</body>
+</html>
